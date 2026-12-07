@@ -44,7 +44,8 @@ jobs:
             -target Reloc \
             -configuration Release \
             -sdk iphoneos \
-            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            SYMROOT="$RUNNER_TEMP/Build" \
+            OBJROOT="$RUNNER_TEMP/Objects" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
@@ -54,7 +55,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          APP_PATH="$RUNNER_TEMP/DerivedData/Build/Products/Release-iphoneos/Reloc.app"
+          APP_PATH="$RUNNER_TEMP/Build/Release-iphoneos/Reloc.app"
           test -d "$APP_PATH"
           test -x "$APP_PATH/Reloc"
 
